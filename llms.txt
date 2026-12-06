@@ -1,0 +1,23 @@
+# Prosody
+
+> Prosody is an iPhone app for practicing real conversations out loud. You talk to AI characters in real time, then get a score for pace, clarity and confidence and one thing to try next time.
+
+## What it does
+- More than a hundred situations: first dates, interviews, cold approaches, hard talks, sales calls and everyday small talk
+- Characters who speak first, answer in real time and do not just praise everything you say
+- Custom practice: describe any situation and pick the character's look, name and voice
+- Progress: XP, streaks, quests and a 50-level map
+
+## Pricing (US dollars, billed by Apple)
+- Free: 5 minutes to start, no card needed
+- Weekly: $2.99 a week for 75 minutes
+- Monthly: $11.99 a month for 300 minutes (most popular)
+- Cancel anytime in Apple ID settings
+
+## Links
+- Home: https://getprosody.com/
+- App Store: https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482
+- Guides: https://getprosody.com/guides/
+- Privacy: https://getprosody.com/privacy
+- Terms: https://getprosody.com/terms
+- Contact: help@getprosody.com
