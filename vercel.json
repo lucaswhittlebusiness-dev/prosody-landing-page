@@ -7,6 +7,16 @@
       "permanent": false
     },
     {
+      "source": "/guides",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
       "source": "/:char([a-z0-9])",
       "destination": "/?utm_source=heycatch&utm_campaign=:char",
       "permanent": false

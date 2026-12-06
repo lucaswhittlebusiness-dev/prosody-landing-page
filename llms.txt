@@ -17,7 +17,7 @@
 ## Links
 - Home: https://getprosody.com/
 - App Store: https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482
-- Guides: https://getprosody.com/guides/
+- Blog: https://getprosody.com/blog/
 - Privacy: https://getprosody.com/privacy
 - Terms: https://getprosody.com/terms
 - Contact: help@getprosody.com
