@@ -5,6 +5,11 @@
       "source": "/download",
       "destination": "https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482",
       "permanent": false
+    },
+    {
+      "source": "/:char([a-z0-9])",
+      "destination": "/?utm_source=heycatch&utm_campaign=:char",
+      "permanent": false
     }
   ],
   "headers": [

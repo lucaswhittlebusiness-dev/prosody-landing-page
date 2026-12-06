@@ -46,6 +46,16 @@ p{margin-top:0.6rem;color:var(--ink-2);font-size:1.0625rem}
 footer{max-width:42rem;margin:0 auto;padding:0 1.25rem 3rem;color:var(--ink-3);font-size:0.9375rem}
 footer a{color:var(--ink-3)}
 </style>
+  <script type="module">
+    import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+
+    analytics.init({
+      projectKey: 'hck_pk_M0jviB5mfKpnyQaExUgstf2dN0yoAArJ',
+      site: 'landing',
+      requestBatching: false,
+      install: { framework: 'web', agent: 'claude-code' },
+    });
+  </script>
 </head>
 <body>
 <header class="bar"><div class="bar-in"><a class="logo" href="/"><img src="/logo-96.png" alt="" width="32" height="32">Prosody</a><a class="dl" href="https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482">Download</a></div></header>
