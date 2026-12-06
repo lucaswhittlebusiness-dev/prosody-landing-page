@@ -13,7 +13,7 @@
     },
     {
       "source": "/guides/:slug",
-      "destination": "/blog/:slug",
+      "destination": "/blog",
       "permanent": true
     },
     {

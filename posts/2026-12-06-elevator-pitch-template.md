@@ -32,7 +32,7 @@ The list below is the whole template in one place, so you can copy it, fill it, 
 - **Proof (8–12 words):** "Recently, [one concrete result, project, or number]."
 - **Ask (6–10 words):** "Could we [specific next step: grab coffee, swap contacts, hear more]?"
 
-Timing check: average English speech runs roughly 150 words per minute (Wikipedia, Speech tempo), so a 30-second pitch is about 70–80 words. The slot word counts above land you in that range with room to breathe. Rehearse it out loud before you need it, whether that's a career fair or a first date ([our first-date guide](/blog/first-date) covers the same fill-in-the-blank approach for opening lines).
+Timing check: average English speech runs roughly 150 words per minute (Wikipedia, Speech tempo), so a 30-second pitch is about 70–80 words. The slot word counts above land you in that range with room to breathe. Rehearse it out loud before you need it, whether that's a career fair or a first date (the same fill-in-the-blank approach works for opening lines).
 
 ## How long should each sentence of a 30-second pitch be?
 
@@ -53,7 +53,7 @@ Most people speak at roughly 130 to 150 words per minute in conversation, which 
 
 Keep each sentence under 15 words so you have a place to breathe between slots. The hook and ask are the two slots that change most between contexts, which matters when you build a job fair pitch or a book pitch from the same skeleton.
 
-The honest check on our own app: Prosody gives you pace and clarity scores after a spoken rep, so it will catch a pitch running long, but it won't rewrite your slots for you. Rehearsing the timing out loud, the way you would before [talking to a roommate about a messy kitchen](/blog/talking-to-a-roommate), is what makes the 30 seconds stick.
+The honest check on our own app: Prosody gives you pace and clarity scores after a spoken rep, so it will catch a pitch running long, but it won't rewrite your slots for you. Rehearsing the timing out loud, the way you would before talking to a roommate about a messy kitchen, is what makes the 30 seconds stick.
 
 ## How does a job fair elevator pitch differ from a networking pitch?
 
