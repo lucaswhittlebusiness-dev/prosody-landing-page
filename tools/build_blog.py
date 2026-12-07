@@ -112,6 +112,25 @@ def ld_tag(obj):
     return '  <script type="application/ld+json">%s</script>\n' % json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
+def webpage_ld(title, url, image):
+    return {"@context": "https://schema.org", "@type": "WebPage", "headline": title, "url": url, "mainEntityOfPage": url, "image": image}
+
+
+def sync_webpage_ld(file, image):
+    """Keeps a hand-written page's WebPage JSON-LD in step with its own <title> and canonical URL."""
+    path = os.path.join(ROOT, file)
+    t = open(path, encoding='utf-8').read()
+    title = html.unescape(re.search(r'<title>(.*?)</title>', t, re.S).group(1)).strip()
+    url = re.search(r'<link rel="canonical" href="([^"]+)"', t).group(1)
+    block = '<!--WEBPAGE_LD-->\n' + ld_tag(webpage_ld(title, url, image)) + '  <!--/WEBPAGE_LD-->'
+    if '<!--WEBPAGE_LD-->' in t:
+        t2 = re.sub(r'<!--WEBPAGE_LD-->.*?<!--/WEBPAGE_LD-->', lambda m: block, t, flags=re.S)
+    else:
+        t2 = t.replace('</head>', '  ' + block + '\n</head>', 1)
+    if t2 != t:
+        open(path, 'w', encoding='utf-8').write(t2)
+
+
 def check(label, title, desc):
     if not 30 <= len(title) <= 60:
         print('WARN %s: title is %d chars (aim for 30-60): %s' % (label, len(title), title))
@@ -285,7 +304,7 @@ def main():
     IDX_DESC = 'Practical advice for first dates, interviews, asking someone out, hard talks and apologies, each with a way to rehearse it out loud.'
     check('blog index', IDX_TITLE, IDX_DESC)
     idx_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "The Prosody blog", "url": SITE + "/blog/", "description": IDX_DESC, "publisher": {"@type": "Organization", "name": "Prosody", "url": SITE + "/", "sameAs": SAME_AS}}
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page(IDX_TITLE, IDX_DESC, '/blog/', idx, 'website', ld_tag(idx_ld)))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page(IDX_TITLE, IDX_DESC, '/blog/', idx, 'website', ld_tag(webpage_ld(IDX_TITLE, SITE + '/blog/', SITE + '/logo.png')) + ld_tag(idx_ld)))
     strip = ''.join('<a class="bs-card rv" href="/blog/%s"><time datetime="%s">%s</time><strong>%s</strong><span>%s</span></a>\n' % (p['slug'], p['date'], nice(p['date']), esc(p['title']), esc(p['desc'])) for p in posts[:3])
     home = os.path.join(ROOT, 'index.html')
     h = open(home, encoding='utf-8').read()
@@ -301,6 +320,9 @@ def main():
     entries = [('/', lastmod(os.path.join(ROOT, 'index.html'))), ('/blog/', newest)] + [('/blog/' + p['slug'], p['mod']) for p in posts] + [
         ('/privacy', lastmod(os.path.join(ROOT, 'privacy.html'))), ('/terms', lastmod(os.path.join(ROOT, 'terms.html')))]
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, d) for u, d in entries) + '</urlset>\n')
+    sync_webpage_ld('index.html', SITE + '/img/hills-2400.webp')
+    sync_webpage_ld('privacy.html', SITE + '/logo.png')
+    sync_webpage_ld('terms.html', SITE + '/logo.png')
     print('Built %d posts into blog/' % len(posts))
 
 
