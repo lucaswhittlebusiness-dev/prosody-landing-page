@@ -17,7 +17,13 @@ is enough.
 """
 import datetime, glob, html, json, os, re, subprocess
 
-SAME_AS = ['https://www.instagram.com/getprosody/', 'https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482']
+SOCIAL = ['https://www.instagram.com/getprosody/', 'https://www.tiktok.com/@getprosody', 'https://x.com/getprosody', 'https://www.youtube.com/@getprosody']
+SAME_AS = SOCIAL + ['https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482']
+AUTHOR = {'name': 'Lucas Whittle', 'slug': 'lucas-whittle', 'job': 'Developer, Prosody',
+          'short': 'Lucas Whittle is a high school student and the developer of Prosody, an iPhone app for practicing conversations out loud.',
+          'bio': ["Hi, I'm Lucas Whittle. I'm a high school student, and I'm building Prosody, an iPhone app for practicing conversations out loud.",
+                  'I started it because I struggle with the same problem the app is made for: feeling nervous and unprepared when a conversation matters. I realized other people could benefit from a tool like it too.',
+                  "This blog collects practical advice for the same kinds of conversations, from first dates and interviews to hard talks. If you try Prosody, I'd love to hear what works for you and what doesn't."]}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.getprosody.com'
@@ -127,6 +133,11 @@ def lastmod(path):
 
 def org_ld():
     return {"@context": "https://schema.org", "@type": "Organization", "name": "Prosody", "url": SITE + "/", "logo": SITE + "/logo.png", "email": "help@getprosody.com", "sameAs": SAME_AS}
+
+
+def person_ld():
+    return {"@type": "Person", "@id": SITE + "/author/%s#person" % AUTHOR['slug'], "name": AUTHOR['name'], "url": SITE + "/author/" + AUTHOR['slug'],
+            "jobTitle": AUTHOR['job'], "description": AUTHOR['short'], "sameAs": SOCIAL, "worksFor": {"@type": "Organization", "name": "Prosody", "url": SITE + "/"}}
 
 
 def ld_tag(obj):
@@ -300,7 +311,7 @@ def main():
         path = '/blog/%s' % p['slug']
         cta = '' if 'apps.apple.com' in p['raw'] else '<section class="try"><h2>Practice it out loud</h2><p>Reading about a conversation helps. Saying it out loud to someone who talks back helps more. Prosody lets you rehearse it, then shows you how it went.</p><a class="btn" href="%s">Download Prosody for iPhone</a></section>\n' % APP
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p['title'], "description": p['desc'], "datePublished": p['date'], "dateModified": p['mod'],
-              "mainEntityOfPage": SITE + path, "author": {"@type": "Organization", "name": "Prosody", "url": SITE + "/"},
+              "mainEntityOfPage": SITE + path, "author": person_ld(),
               "publisher": {"@type": "Organization", "name": "Prosody", "logo": {"@type": "ImageObject", "url": SITE + "/logo.png"}, "sameAs": SAME_AS}}
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -322,7 +333,7 @@ def main():
             related = '<aside class="related" aria-label="Related">\n<h2>Related</h2>\n<ul>\n%s</ul>\n</aside>\n' % ''.join('<li><a href="/blog/%s">%s</a></li>\n' % (q['slug'], esc(q['title'])) for q in others)
         else:
             related = '<aside class="related" aria-label="Related">\n<h2>More from the blog</h2>\n<p><a href="/blog/">Browse every post on the Prosody blog</a></p>\n</aside>\n'
-        body = '<main>\n<p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta"><time datetime="%s">%s</time></p>\n<article class="post">\n%s\n%s</article>\n%s</main>\n' % (esc(p['title']), p['date'], nice(p['date']), p['body'], cta, related)
+        body = '<main>\n<p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta">By <a href="/author/%s">%s</a> &middot; <time datetime="%s">%s</time></p>\n<article class="post">\n%s\n%s</article>\n%s</main>\n' % (esc(p['title']), AUTHOR['slug'], esc(AUTHOR['name']), p['date'], nice(p['date']), p['body'], cta, related)
         open(os.path.join(out, p['slug'] + '.html'), 'w', encoding='utf-8').write(page(p['seo'] + ' | Prosody', p['desc'], path, body, 'article', extra))
     items = ''.join('<a href="/blog/%s"><time datetime="%s">%s</time><strong>%s</strong><span>%s</span></a>\n' % (p['slug'], p['date'], nice(p['date']), esc(p['title']), esc(p['desc'])) for p in posts)
     idx = '<main>\n<h1>The Prosody blog</h1>\n<p class="meta" style="font-size:1.15rem;color:var(--ink-2)">The Prosody blog is practical advice for the conversations that make you nervous. Each post ends with a way to rehearse it out loud.</p>\n<div class="list">\n%s</div>\n</main>\n' % items
@@ -342,8 +353,22 @@ def main():
     for p in posts[:30]:
         rss += '<item><title>%s</title><link>%s/blog/%s</link><guid>%s/blog/%s</guid><pubDate>%s</pubDate><description>%s</description></item>\n' % (esc(p['title']), SITE, p['slug'], SITE, p['slug'], rfc(p['date']), esc(p['desc']))
     open(os.path.join(out, 'rss.xml'), 'w', encoding='utf-8').write(rss + '</channel></rss>\n')
+    A_TITLE = '%s, Developer of Prosody' % AUTHOR['name']
+    A_DESC = AUTHOR['short'] + ' Read his posts here.'
+    check('author', A_TITLE + ' | Prosody', A_DESC)
+    os.makedirs(os.path.join(ROOT, 'author'), exist_ok=True)
+    a_url = SITE + '/author/' + AUTHOR['slug']
+    names = {'instagram.com': 'Instagram', 'tiktok.com': 'TikTok', 'x.com': 'X', 'youtube.com': 'YouTube'}
+    links = ''.join('<li><a href="%s" rel="me noopener">%s</a></li>\n' % (u, next(v for k, v in names.items() if k in u)) for u in SOCIAL)
+    plist = ''.join('<a href="/blog/%s"><time datetime="%s">%s</time><strong>%s</strong><span>%s</span></a>\n' % (q['slug'], q['date'], nice(q['date']), esc(q['title']), esc(q['desc'])) for q in posts)
+    a_body = ('<main>\n<p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta">%s</p>\n<article class="post">\n%s'
+              '<h2>Find Prosody online</h2>\n<ul>\n%s</ul>\n<p>Questions or feedback: <a href="mailto:help@getprosody.com">help@getprosody.com</a>.</p>\n<h2>Posts by %s</h2>\n</article>\n<div class="list">\n%s</div>\n</main>\n') % (
+        esc(AUTHOR['name']), esc(AUTHOR['job']), ''.join('<p>%s</p>\n' % esc(b) for b in AUTHOR['bio']), links, esc(AUTHOR['name']), plist)
+    a_ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": a_url, "name": A_TITLE, "mainEntity": person_ld()}
+    open(os.path.join(ROOT, 'author', AUTHOR['slug'] + '.html'), 'w', encoding='utf-8').write(
+        page(A_TITLE + ' | Prosody', A_DESC, '/author/' + AUTHOR['slug'], a_body, 'profile', ld_tag(a_ld) + ld_tag(webpage_ld(A_TITLE + ' | Prosody', a_url, SITE + '/logo.png'))))
     newest = max([p['mod'] for p in posts] + [lastmod(os.path.join(out, 'index.html'))])
-    entries = [('/', lastmod(os.path.join(ROOT, 'index.html'))), ('/blog/', newest)] + [('/blog/' + p['slug'], p['mod']) for p in posts] + [
+    entries = [('/', lastmod(os.path.join(ROOT, 'index.html'))), ('/blog/', newest)] + [('/blog/' + p['slug'], p['mod']) for p in posts] + [('/author/' + AUTHOR['slug'], lastmod(os.path.join(ROOT, 'author', AUTHOR['slug'] + '.html')))] + [
         ('/privacy', lastmod(os.path.join(ROOT, 'privacy.html'))), ('/terms', lastmod(os.path.join(ROOT, 'terms.html')))]
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, d) for u, d in entries) + '</urlset>\n')
     sync_webpage_ld('index.html', SITE + '/img/hills-2400.webp')
