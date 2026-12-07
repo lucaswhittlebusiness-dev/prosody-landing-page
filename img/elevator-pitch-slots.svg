@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="t d" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The five slots of a 30-second elevator pitch</title>
+<desc id="d">A timeline of a 30-second elevator pitch in five slots: hook (8-10 words, 4-5 seconds), who you are (10-12 words, 5 seconds), what you do (15-18 words, 7-8 seconds), proof (12-15 words, 6 seconds) and ask (8-10 words, 4-5 seconds). About 65 to 75 words in total.</desc>
+<rect width="1200" height="430" rx="36" fill="#F5F9FD"/>
+<text x="600" y="68" text-anchor="middle" font-size="36" font-weight="700" fill="#0E1520">The five slots of a 30-second pitch</text>
+<rect x="40.0" y="110" width="179.3" height="150" rx="22" fill="#C4431D"/>
+<text x="129.7" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" opacity="0.85">1</text>
+<text x="129.7" y="212" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">Hook</text>
+<text x="129.7" y="244" text-anchor="middle" font-size="24" fill="#fff">8-10 words</text>
+<text x="129.7" y="296" text-anchor="middle" font-size="26" font-weight="700" fill="#0E1520">4-5 sec</text>
+<rect x="225.3" y="110" width="199.3" height="150" rx="22" fill="#1B6AB3"/>
+<text x="325.0" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" opacity="0.85">2</text>
+<text x="325.0" y="212" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">Who you are</text>
+<text x="325.0" y="244" text-anchor="middle" font-size="24" fill="#fff">10-12 words</text>
+<text x="325.0" y="296" text-anchor="middle" font-size="26" font-weight="700" fill="#0E1520">5 sec</text>
+<rect x="430.6" y="110" width="298.9" height="150" rx="22" fill="#6A3B7E"/>
+<text x="580.1" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" opacity="0.85">3</text>
+<text x="580.1" y="212" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">What you do</text>
+<text x="580.1" y="244" text-anchor="middle" font-size="24" fill="#fff">15-18 words</text>
+<text x="580.1" y="296" text-anchor="middle" font-size="26" font-weight="700" fill="#0E1520">7-8 sec</text>
+<rect x="735.5" y="110" width="239.1" height="150" rx="22" fill="#38751F"/>
+<text x="855.1" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" opacity="0.85">4</text>
+<text x="855.1" y="212" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">Proof</text>
+<text x="855.1" y="244" text-anchor="middle" font-size="24" fill="#fff">12-15 words</text>
+<text x="855.1" y="296" text-anchor="middle" font-size="26" font-weight="700" fill="#0E1520">6 sec</text>
+<rect x="980.7" y="110" width="179.3" height="150" rx="22" fill="#F0AE28"/>
+<text x="1070.3" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#0E1520" opacity="0.85">5</text>
+<text x="1070.3" y="212" text-anchor="middle" font-size="28" font-weight="700" fill="#0E1520">Ask</text>
+<text x="1070.3" y="244" text-anchor="middle" font-size="24" fill="#0E1520">8-10 words</text>
+<text x="1070.3" y="296" text-anchor="middle" font-size="26" font-weight="700" fill="#0E1520">4-5 sec</text>
+<line x1="40" y1="332" x2="1160" y2="332" stroke="#C9DCEE" stroke-width="3"/>
+<text x="600" y="388" text-anchor="middle" font-size="32" font-weight="700" fill="#0E1520">About 65-75 words, about 30 seconds</text>
+</svg>

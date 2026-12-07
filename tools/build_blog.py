@@ -287,6 +287,8 @@ def main():
             {"@type": "ListItem", "position": 3, "name": p['title'], "item": SITE + path}]}
         extra = ld_tag(ld) + ld_tag(crumbs)
         check(p['slug'], p['seo'] + ' | Prosody', p['desc'])
+        if '<img' not in p['body']:
+            print('WARN %s: no image or diagram in the post (add one with meaningful alt text)' % p['slug'])
         first_p = re.search(r'<p>(.*?)</p>', p['body'], re.S)
         words = len(re.sub(r'<[^>]+>', '', first_p.group(1)).split()) if first_p else 0
         if not 40 <= words <= 60:

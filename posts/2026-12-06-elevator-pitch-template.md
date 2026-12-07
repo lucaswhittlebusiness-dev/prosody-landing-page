@@ -25,6 +25,8 @@ A template for elevator pitch has five slots: hook, who you are, what you do, pr
 
 The order matters because it mirrors how a real conversation opens. The hook earns attention, the who-you-are line grounds it, the what-you-do line makes it concrete, the proof makes it believable, and the ask converts the moment into a next step. Skip a slot and the pitch either sounds like a resume read aloud or trails off with no direction. If you freeze in high-stakes moments, the slots also give you something to hold onto: you only have to remember five blanks, not a script.
 
+![Timeline of a 30-second elevator pitch in five slots: hook (8-10 words, 4-5 seconds), who you are (10-12 words, 5 seconds), what you do (15-18 words, 7-8 seconds), proof (12-15 words, 6 seconds) and ask (8-10 words, 4-5 seconds), about 65 to 75 words in total](/img/elevator-pitch-slots.svg)
+
 ### Fill-in-the-blank wording for each slot
 
 The list below is the whole template in one place, so you can copy it, fill it, and rehearse it as-is:
