@@ -37,13 +37,13 @@ The list below is the whole template in one place, so you can copy it, fill it, 
 - **Proof (8–12 words):** "Recently, [one concrete result, project, or number]."
 - **Ask (6–10 words):** "Could we [specific next step: grab coffee, swap contacts, hear more]?"
 
-Timing check: average English speech runs roughly 150 words per minute (Wikipedia, Speech tempo), so a 30-second pitch is about 70–80 words. The slot word counts above land you in that range with room to breathe. Rehearse it out loud before you need it, whether that's a career fair or a first date (the same fill-in-the-blank approach works for opening lines).
+Timing check: average English speech runs roughly 150 words per minute (Wikipedia, [Speech tempo](https://en.wikipedia.org/wiki/Speech_tempo)), so a 30-second pitch is about 70–80 words. The slot word counts above land you in that range with room to breathe. Rehearse it out loud before you need it, whether that's a career fair or a first date (the same fill-in-the-blank approach works for opening lines).
 
 ## How long should each sentence of a 30-second pitch be?
 
 ### Speaking pace math
 
-Most people speak at roughly 130 to 150 words per minute in conversation, which means a 30-second pitch holds about 65 to 75 words. If you ramble when nervous, your pace probably drops below that, so budget fewer words than you think you need. Say your draft out loud and time it; if it runs past 35 seconds, cut a sentence, not your breathing room.
+Most people speak at roughly 130 to 150 words per minute in conversation, which means a 30-second pitch holds about 65 to 75 words. If you ramble when nervous, your pace probably drops below that, so budget fewer words than you think you need. A large study of telephone conversations found that people speak more slowly with strangers ([Yuan, Liberman and Cieri, 2006](https://www.isca-archive.org/interspeech_2006/yuan06_interspeech.html)), which is exactly the situation a pitch puts you in. Say your draft out loud and time it; if it runs past 35 seconds, cut a sentence, not your breathing room.
 
 ### Per-slot word and time budget
 
@@ -112,7 +112,7 @@ A pitch that trails off into silence undoes itself. The fix is a two-second hand
 
 **Ask a question back.** Close with "Does that sound like something you're hiring for?" or "Have you read anything like that?" A question hands the other person the floor and buys you a beat to breathe.
 
-**Make the contact exchange concrete.** "Can I grab your email?" or "Are you on LinkedIn?" works at a career fair because it turns a 30-second pitch into a next step. Research on conversational turn-taking suggests smooth handoffs matter: people perceive gaps over roughly 250 milliseconds as awkward, which is why planning the exit line beats improvising it.
+**Make the contact exchange concrete.** "Can I grab your email?" or "Are you on LinkedIn?" works at a career fair because it turns a 30-second pitch into a next step. Research on turn-taking in ten languages found that most speakers start their reply within about 200 milliseconds of the other person finishing ([Stivers et al., 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/)), which is why planning the exit line beats improvising it.
 
 **Exit gracefully when it's not a fit.** "I'll let you go talk to others, thanks for the time" is a complete ending. Rehearse all three out loud so the handoff is as automatic as the pitch itself.
 
@@ -124,7 +124,7 @@ Silent rehearsal lies to you. A pitch that reads fine in your head can ramble or
 
 ### What feedback to look for
 
-Track three things: pace, filler words, and whether you finish inside 30 seconds. Spoken-rehearsal apps fit this loop. Prosody scores pace, clarity and confidence and gives you one thing to try next time. Orai, Speeko and Yoodli also listen to your audio and flag filler words and pacing. Whatever you use, the goal is the same: hear the version of you that a recruiter or a stranger will hear, then fix one thing before the next rep.
+Track three things: pace, filler words, and whether you finish inside 30 seconds. Spoken-rehearsal apps fit this loop. Prosody scores pace, clarity and confidence and gives you one thing to try next time. [Orai](https://orai.com), [Speeko](https://speeko.co) and Yoodli also listen to your audio and flag filler words and pacing. Whatever you use, the goal is the same: hear the version of you that a recruiter or a stranger will hear, then fix one thing before the next rep.
 
 ## FAQ
 

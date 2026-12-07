@@ -308,6 +308,9 @@ def main():
             {"@type": "ListItem", "position": 3, "name": p['title'], "item": SITE + path}]}
         extra = ld_tag(ld) + ld_tag(crumbs)
         check(p['slug'], p['seo'] + ' | Prosody', p['desc'])
+        sources = set(re.findall(r'href="(https?://(?!(?:www\\.)?(?:getprosody\\.com|apps\\.apple\\.com))[^"]+)"', p['body']))
+        if len(sources) < 2:
+            print('WARN %s: only %d external source link(s) (cite at least 2 primary sources, and check they resolve)' % (p['slug'], len(sources)))
         if '<img' not in p['body']:
             print('WARN %s: no image or diagram in the post (add one with meaningful alt text)' % p['slug'])
         first_p = re.search(r'<p>(.*?)</p>', p['body'], re.S)
