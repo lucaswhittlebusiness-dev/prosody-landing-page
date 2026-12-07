@@ -233,7 +233,7 @@ HEAD = '''<!DOCTYPE html>
   </script>
 </head>
 <body>
-<header class="bar"><div class="bar-in"><a class="logo" href="/"><img src="/logo-96.png" alt="" width="32" height="32">Prosody</a><nav><a href="/blog/">Blog</a><a class="dl" href="{app}">Download</a></nav></div></header>
+<header class="bar"><div class="bar-in"><a class="logo" href="/"><img src="/logo-96.png" alt="Prosody logo, a smiling orange face" width="32" height="32">Prosody</a><nav><a href="/blog/">Blog</a><a class="dl" href="{app}">Download</a></nav></div></header>
 '''
 FOOT = '''<footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/blog/rss.xml">RSS</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:help@getprosody.com">help@getprosody.com</a></footer>
 </body>
