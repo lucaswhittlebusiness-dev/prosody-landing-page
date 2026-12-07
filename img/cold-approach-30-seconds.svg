@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="t d" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The three-step cold approach opener</title>
+<desc id="d">A three-step opener for a cold approach: an observation ("That pastry looks dangerous."), a low-stakes question ("Is the item here actually good, or do I gamble?") and an easy exit ("Anyway, I'll let you get back to it."), all in under 30 seconds.</desc>
+<rect width="1200" height="430" rx="36" fill="#F5F9FD"/>
+<text x="600" y="68" text-anchor="middle" font-size="36" font-weight="700" fill="#0E1520">The first 30 seconds of a cold approach</text>
+<rect x="40" y="110" width="360" height="200" rx="26" fill="#C4431D"/>
+<text x="220" y="160" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" opacity="0.85">1</text>
+<text x="220" y="204" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">Observation</text>
+<text x="220" y="246" text-anchor="middle" font-size="22" fill="#fff">&#8220;That pastry looks</text>
+<text x="220" y="278" text-anchor="middle" font-size="22" fill="#fff">&#8220;dangerous.&#8221;</text>
+<rect x="420" y="110" width="360" height="200" rx="26" fill="#1B6AB3"/>
+<text x="600" y="160" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" opacity="0.85">2</text>
+<text x="600" y="204" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">Question</text>
+<text x="600" y="246" text-anchor="middle" font-size="22" fill="#fff">&#8220;Is the [item] here actually</text>
+<text x="600" y="278" text-anchor="middle" font-size="22" fill="#fff">&#8220;good, or do I gamble?&#8221;</text>
+<rect x="800" y="110" width="360" height="200" rx="26" fill="#38751F"/>
+<text x="980" y="160" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" opacity="0.85">3</text>
+<text x="980" y="204" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">Exit</text>
+<text x="980" y="246" text-anchor="middle" font-size="22" fill="#fff">&#8220;Anyway, I&#8217;ll let you get</text>
+<text x="980" y="278" text-anchor="middle" font-size="22" fill="#fff">&#8220;back to it.&#8221;</text>
+<line x1="40" y1="346" x2="1160" y2="346" stroke="#C9DCEE" stroke-width="3"/>
+<text x="600" y="398" text-anchor="middle" font-size="30" font-weight="700" fill="#0E1520">Under 30 seconds. If they want to keep talking, they will extend it.</text>
+</svg>
