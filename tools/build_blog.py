@@ -280,7 +280,7 @@ def main():
         body = '<main>\n<p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta"><time datetime="%s">%s</time></p>\n<article class="post">\n%s\n%s</article>\n%s</main>\n' % (esc(p['title']), p['date'], nice(p['date']), p['body'], cta, related)
         open(os.path.join(out, p['slug'] + '.html'), 'w', encoding='utf-8').write(page(p['seo'] + ' | Prosody', p['desc'], path, body, 'article', extra))
     items = ''.join('<a href="/blog/%s"><time datetime="%s">%s</time><strong>%s</strong><span>%s</span></a>\n' % (p['slug'], p['date'], nice(p['date']), esc(p['title']), esc(p['desc'])) for p in posts)
-    idx = '<main>\n<h1>The Prosody blog</h1>\n<p class="meta" style="font-size:1.15rem;color:var(--ink-2)">Practical advice for the conversations that make you nervous, with a way to rehearse each one out loud.</p>\n<div class="list">\n%s</div>\n</main>\n' % items
+    idx = '<main>\n<h1>The Prosody blog</h1>\n<p class="meta" style="font-size:1.15rem;color:var(--ink-2)">The Prosody blog is practical advice for the conversations that make you nervous. Each post ends with a way to rehearse it out loud.</p>\n<div class="list">\n%s</div>\n</main>\n' % items
     IDX_TITLE = 'Prosody Blog: Tips for Hard Conversations'
     IDX_DESC = 'Practical advice for first dates, interviews, asking someone out, hard talks and apologies, each with a way to rehearse it out loud.'
     check('blog index', IDX_TITLE, IDX_DESC)
