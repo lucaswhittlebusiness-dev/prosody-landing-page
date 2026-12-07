@@ -26,13 +26,34 @@ KEY = 'hck_pk_M0jviB5mfKpnyQaExUgstf2dN0yoAArJ'
 esc = html.escape
 
 
+def img_dims(src):
+    """Intrinsic width and height of a local image, or None (remote images and unknown formats)."""
+    if not src.startswith('/'):
+        return None
+    path = os.path.join(ROOT, src.lstrip('/'))
+    try:
+        if path.endswith('.svg'):
+            svg = open(path, encoding='utf-8').read(2000)
+            w = re.search(r'\swidth="(\d+(?:\.\d+)?)"', svg)
+            h = re.search(r'\sheight="(\d+(?:\.\d+)?)"', svg)
+            if w and h:
+                return int(float(w.group(1))), int(float(h.group(1)))
+            vb = re.search(r'viewBox="[\d.\s-]+?\s([\d.]+)\s([\d.]+)"', svg)
+            return (int(float(vb.group(1))), int(float(vb.group(2)))) if vb else None
+        from PIL import Image
+        with Image.open(path) as im:
+            return im.size
+    except (OSError, ImportError):
+        return None
+
+
 def inline(t):
     t = esc(t, quote=False)
     keep = []
     def hold(m):
         keep.append(m.group(0)); return '\x00%d\x00' % (len(keep) - 1)
     t = re.sub(r'`([^`]+)`', lambda m: hold(re.match(r'(.*)', '<code>%s</code>' % m.group(1))), t)
-    t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', lambda m: hold(re.match(r'(.*)', '<img src="%s" alt="%s" loading="lazy">' % (m.group(2), m.group(1)))), t)
+    t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', lambda m: hold(re.match(r'(.*)', '<img src="%s" alt="%s"%s loading="lazy">' % (m.group(2), m.group(1), ' width="%d" height="%d"' % img_dims(m.group(2)) if img_dims(m.group(2)) else ''))), t)
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: hold(re.match(r'(.*)', '<a href="%s">%s</a>' % (m.group(2), m.group(1)))), t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', t)
