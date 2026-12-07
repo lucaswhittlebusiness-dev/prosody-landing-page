@@ -145,7 +145,7 @@ def load_post(path):
         raw = raw[h1.end():].strip()
     first = next((b for b in re.split(r'\n\s*\n', raw) if b.strip() and not b.lstrip().startswith(('#', '-', '*', '>', '!'))), '')
     desc = meta.get('description') or re.sub(r'\s+', ' ', plain(first))[:155].rstrip()
-    return dict(slug=slug, date=meta.get('date', date), title=title, seo=meta.get('seo_title', title), desc=desc, body=md_to_html(raw), raw=raw, mod=max(meta.get('date', date), lastmod(path)))
+    return dict(slug=slug, date=meta.get('date', date), title=title, seo=meta.get('seo_title', title), tags=[t.strip().lower() for t in meta.get('tags', '').split(',') if t.strip()], desc=desc, body=md_to_html(raw), raw=raw, mod=max(meta.get('date', date), lastmod(path)))
 
 
 CSS = '''
@@ -183,6 +183,12 @@ img{max-width:100%;height:auto;border-radius:16px;margin-top:1rem}
 code{background:#E4F0FB;padding:0.1rem 0.35rem;border-radius:6px;font-size:0.95em}
 .post a{color:var(--verm)}
 .post a.btn,.btn{display:inline-block;margin-top:1.2rem;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:0.9rem 1.4rem;border-radius:999px}
+.related{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.related h2{margin-top:0;font-size:1.2rem}
+.related ul{list-style:none;margin:0.8rem 0 0;display:grid;gap:0.6rem}
+.related li{margin:0}
+.related a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.related p{margin-top:0.6rem}
 .try{margin-top:3rem;padding:1.6rem;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px rgba(30,90,190,0.12)}
 .try h2{margin-top:0}
 .list{margin-top:2rem;display:grid;gap:1rem}
@@ -256,9 +262,18 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p['title'], "description": p['desc'], "datePublished": p['date'], "dateModified": p['mod'],
               "mainEntityOfPage": SITE + path, "author": {"@type": "Organization", "name": "Prosody", "url": SITE + "/"},
               "publisher": {"@type": "Organization", "name": "Prosody", "logo": {"@type": "ImageObject", "url": SITE + "/logo.png"}, "sameAs": SAME_AS}}
-        extra = ld_tag(ld)
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
+            {"@type": "ListItem", "position": 3, "name": p['title'], "item": SITE + path}]}
+        extra = ld_tag(ld) + ld_tag(crumbs)
         check(p['slug'], p['seo'] + ' | Prosody', p['desc'])
-        body = '<main>\n<p class="crumb"><a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta"><time datetime="%s">%s</time></p>\n<article class="post">\n%s\n%s</article>\n</main>\n' % (esc(p['title']), p['date'], nice(p['date']), p['body'], cta)
+        others = sorted([q for q in posts if q is not p], key=lambda q: (len(set(q['tags']) & set(p['tags'])), q['date']), reverse=True)[:3]
+        if others:
+            related = '<aside class="related" aria-label="Related">\n<h2>Related</h2>\n<ul>\n%s</ul>\n</aside>\n' % ''.join('<li><a href="/blog/%s">%s</a></li>\n' % (q['slug'], esc(q['title'])) for q in others)
+        else:
+            related = '<aside class="related" aria-label="Related">\n<h2>More from the blog</h2>\n<p><a href="/blog/">Browse every post on the Prosody blog</a></p>\n</aside>\n'
+        body = '<main>\n<p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta"><time datetime="%s">%s</time></p>\n<article class="post">\n%s\n%s</article>\n%s</main>\n' % (esc(p['title']), p['date'], nice(p['date']), p['body'], cta, related)
         open(os.path.join(out, p['slug'] + '.html'), 'w', encoding='utf-8').write(page(p['seo'] + ' | Prosody', p['desc'], path, body, 'article', extra))
     items = ''.join('<a href="/blog/%s"><time datetime="%s">%s</time><strong>%s</strong><span>%s</span></a>\n' % (p['slug'], p['date'], nice(p['date']), esc(p['title']), esc(p['desc'])) for p in posts)
     idx = '<main>\n<h1>The Prosody blog</h1>\n<p class="meta" style="font-size:1.15rem;color:var(--ink-2)">Practical advice for the conversations that make you nervous, with a way to rehearse each one out loud.</p>\n<div class="list">\n%s</div>\n</main>\n' % items
@@ -267,6 +282,12 @@ def main():
     check('blog index', IDX_TITLE, IDX_DESC)
     idx_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "The Prosody blog", "url": SITE + "/blog/", "description": IDX_DESC, "publisher": {"@type": "Organization", "name": "Prosody", "url": SITE + "/", "sameAs": SAME_AS}}
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page(IDX_TITLE, IDX_DESC, '/blog/', idx, 'website', ld_tag(idx_ld)))
+    strip = ''.join('<a class="bs-card rv" href="/blog/%s"><time datetime="%s">%s</time><strong>%s</strong><span>%s</span></a>\n' % (p['slug'], p['date'], nice(p['date']), esc(p['title']), esc(p['desc'])) for p in posts[:3])
+    home = os.path.join(ROOT, 'index.html')
+    h = open(home, encoding='utf-8').read()
+    h2 = re.sub(r'<!--BLOG_LATEST-->.*?<!--/BLOG_LATEST-->', lambda m: '<!--BLOG_LATEST-->\n%s<!--/BLOG_LATEST-->' % ('<section class="blogstrip" id="from-the-blog">\n  <div class="wrap">\n    <h2 class="rv">From the <em>blog.</em></h2>\n    <div class="bs-list">\n%s    </div>\n    <p class="bs-all rv"><a href="/blog/">See all posts</a></p>\n  </div>\n</section>\n' % strip if posts else ''), h, flags=re.S)
+    if h2 != h:
+        open(home, 'w', encoding='utf-8').write(h2)
     rfc = lambda d: datetime.date.fromisoformat(d).strftime('%a, %d %b %Y 00:00:00 GMT')
     rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Prosody blog</title><link>%s/blog/</link><description>Practical advice for the conversations that make you nervous.</description><language>en-us</language>\n' % SITE
     for p in posts[:30]:

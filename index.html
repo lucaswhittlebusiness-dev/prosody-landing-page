@@ -402,7 +402,17 @@
     .pricing-note a, .download-privacy a { color: inherit; text-underline-offset: 3px; }
     .download-privacy { margin-top: 0.5rem; font-size: 0.9375rem; color: rgba(255,255,255,0.85); }
     .pricing { padding-bottom: clamp(2rem, 4vw, 3rem); }
-    .faq { padding: clamp(2rem, 4vw, 3rem) 0 clamp(7rem, 12vw, 10rem); background: var(--paper-2); }
+    .faq { padding: clamp(2rem, 4vw, 3rem) 0 clamp(2rem, 4vw, 3rem); background: var(--paper-2); }
+    .blogstrip { padding: clamp(2rem, 4vw, 3rem) 0 clamp(7rem, 12vw, 10rem); background: var(--paper-2); }
+    .blogstrip h2 { text-align: center; font-size: clamp(1.9rem, 4.1vw, 3.5rem); line-height: 1.06; }
+    .blogstrip h2 em { color: var(--verm); }
+    .bs-list { margin: 2.5rem auto 0; max-width: 44rem; display: grid; gap: 0.9rem; }
+    .bs-card { display: block; text-decoration: none; padding: 1.2rem 1.4rem; border-radius: 24px; background: rgba(255,255,255,0.72); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 1px 0 #fff inset, 0 12px 28px rgba(30,90,190,0.1); }
+    .bs-card time { display: block; font-size: 0.85rem; color: var(--ink-3); }
+    .bs-card strong { display: block; margin-top: 0.15rem; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.3rem; line-height: 1.15; letter-spacing: 0.02em; }
+    .bs-card span { display: block; margin-top: 0.3rem; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+    .bs-all { margin-top: 1.5rem; text-align: center; }
+    .bs-all a { color: var(--ink-2); font-weight: 600; text-underline-offset: 3px; }
     .faq h2 { text-align: center; font-size: clamp(1.9rem, 4.1vw, 3.5rem); line-height: 1.06; }
     .faq h2 em { color: var(--verm); }
     .faq-list { margin: 2.5rem auto 0; max-width: 44rem; display: grid; gap: 0.85rem; }
@@ -825,6 +835,18 @@
   2. Founder block: photo, name, 2 to 3 sentences on why Prosody was built, link to LinkedIn or X. Place above the footer.
   3. App Store rating badge (star row, rating and review count) under the hero CTA. Add once the listing has enough ratings to help.
 -->
+
+<!--BLOG_LATEST-->
+<section class="blogstrip" id="from-the-blog">
+  <div class="wrap">
+    <h2 class="rv">From the <em>blog.</em></h2>
+    <div class="bs-list">
+<a class="bs-card rv" href="/blog/elevator-pitch-template"><time datetime="2026-12-06">December 6, 2026</time><strong>Template for Elevator Pitch: 30-Second Fill-in-the-Blanks</strong><span>A five-slot, 30-second elevator pitch template with word counts for each slot, plus job fair and book pitch variants and how to rehearse it out loud.</span></a>
+    </div>
+    <p class="bs-all rv"><a href="/blog/">See all posts</a></p>
+  </div>
+</section>
+<!--/BLOG_LATEST-->
 
 <!-- ─── Download ──────────────────────────────────────────────── -->
 <div class="finale">
