@@ -5,6 +5,8 @@ description: A five-slot, 30-second elevator pitch template with word counts for
 date: 2026-12-06
 ---
 
+A 30-second elevator pitch template has five slots in order: hook, who you are, what you do, proof, and ask. At a conversational pace of 130 to 150 words per minute, that comes to about 65 to 75 words, roughly one short sentence per slot. Rehearse it out loud against a timer.
+
 ## Key takeaways
 
 - A 30-second elevator pitch has five slots in order: hook, who you are, what you do, proof, and ask.

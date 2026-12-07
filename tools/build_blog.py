@@ -268,6 +268,10 @@ def main():
             {"@type": "ListItem", "position": 3, "name": p['title'], "item": SITE + path}]}
         extra = ld_tag(ld) + ld_tag(crumbs)
         check(p['slug'], p['seo'] + ' | Prosody', p['desc'])
+        first_p = re.search(r'<p>(.*?)</p>', p['body'], re.S)
+        words = len(re.sub(r'<[^>]+>', '', first_p.group(1)).split()) if first_p else 0
+        if not 40 <= words <= 60:
+            print('WARN %s: opening paragraph is %d words (aim for a direct 40-60 word answer first)' % (p['slug'], words))
         others = sorted([q for q in posts if q is not p], key=lambda q: (len(set(q['tags']) & set(p['tags'])), q['date']), reverse=True)[:3]
         if others:
             related = '<aside class="related" aria-label="Related">\n<h2>Related</h2>\n<ul>\n%s</ul>\n</aside>\n' % ''.join('<li><a href="/blog/%s">%s</a></li>\n' % (q['slug'], esc(q['title'])) for q in others)
