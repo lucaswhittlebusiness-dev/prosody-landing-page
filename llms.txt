@@ -15,9 +15,9 @@
 - Cancel anytime in Apple ID settings
 
 ## Links
-- Home: https://getprosody.com/
+- Home: https://www.getprosody.com/
 - App Store: https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482
-- Blog: https://getprosody.com/blog/
-- Privacy: https://getprosody.com/privacy
-- Terms: https://getprosody.com/terms
+- Blog: https://www.getprosody.com/blog/
+- Privacy: https://www.getprosody.com/privacy
+- Terms: https://www.getprosody.com/terms
 - Contact: help@getprosody.com

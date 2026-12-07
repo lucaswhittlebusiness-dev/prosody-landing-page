@@ -15,10 +15,12 @@ Without front matter, the title is the first "# Heading" and the description is
 the first paragraph. Pasting a post from HeyCatch straight into a new .md file
 is enough.
 """
-import datetime, glob, html, os, re
+import datetime, glob, html, json, os, re, subprocess
+
+SAME_AS = ['https://www.instagram.com/getprosody/', 'https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482']
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://getprosody.com'
+SITE = 'https://www.getprosody.com'
 APP = 'https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482'
 KEY = 'hck_pk_M0jviB5mfKpnyQaExUgstf2dN0yoAArJ'
 esc = html.escape
@@ -87,6 +89,36 @@ def md_to_html(md):
     return '\n'.join(out)
 
 
+def lastmod(path):
+    """Real last-modified date: the file's last git commit, or today if it has uncommitted changes."""
+    rel = os.path.relpath(path, ROOT)
+    try:
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--', rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if dirty:
+            return datetime.date.today().isoformat()
+        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if d:
+            return d
+    except OSError:
+        pass
+    return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+
+
+def org_ld():
+    return {"@context": "https://schema.org", "@type": "Organization", "name": "Prosody", "url": SITE + "/", "logo": SITE + "/logo.png", "email": "help@getprosody.com", "sameAs": SAME_AS}
+
+
+def ld_tag(obj):
+    return '  <script type="application/ld+json">%s</script>\n' % json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+
+def check(label, title, desc):
+    if not 30 <= len(title) <= 60:
+        print('WARN %s: title is %d chars (aim for 30-60): %s' % (label, len(title), title))
+    if not 110 <= len(desc) <= 160:
+        print('WARN %s: description is %d chars (aim for 110-160)' % (label, len(desc)))
+
+
 def plain(t):
     t = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', t)
     return re.sub(r'[*_`#>]', '', t).strip()
@@ -113,7 +145,7 @@ def load_post(path):
         raw = raw[h1.end():].strip()
     first = next((b for b in re.split(r'\n\s*\n', raw) if b.strip() and not b.lstrip().startswith(('#', '-', '*', '>', '!'))), '')
     desc = meta.get('description') or re.sub(r'\s+', ' ', plain(first))[:155].rstrip()
-    return dict(slug=slug, date=meta.get('date', date), title=title, desc=desc, body=md_to_html(raw), raw=raw)
+    return dict(slug=slug, date=meta.get('date', date), title=title, seo=meta.get('seo_title', title), desc=desc, body=md_to_html(raw), raw=raw, mod=max(meta.get('date', date), lastmod(path)))
 
 
 CSS = '''
@@ -221,21 +253,29 @@ def main():
     for p in posts:
         path = '/blog/%s' % p['slug']
         cta = '' if 'apps.apple.com' in p['raw'] else '<section class="try"><h2>Practice it out loud</h2><p>Reading about a conversation helps. Saying it out loud to someone who talks back helps more. Prosody lets you rehearse it, then shows you how it went.</p><a class="btn" href="%s">Download Prosody for iPhone</a></section>\n' % APP
-        ld = '{"@context":"https://schema.org","@type":"Article","headline":%s,"description":%s,"datePublished":"%s","dateModified":"%s","mainEntityOfPage":"%s%s","author":{"@type":"Organization","name":"Prosody"},"publisher":{"@type":"Organization","name":"Prosody","logo":{"@type":"ImageObject","url":"%s/logo.png"}}}' % (
-            __import__('json').dumps(p['title']), __import__('json').dumps(p['desc']), p['date'], p['date'], SITE, path, SITE)
-        extra = '  <script type="application/ld+json">%s</script>\n' % ld.replace('</', '<\\/')
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": p['title'], "description": p['desc'], "datePublished": p['date'], "dateModified": p['mod'],
+              "mainEntityOfPage": SITE + path, "author": {"@type": "Organization", "name": "Prosody", "url": SITE + "/"},
+              "publisher": {"@type": "Organization", "name": "Prosody", "logo": {"@type": "ImageObject", "url": SITE + "/logo.png"}, "sameAs": SAME_AS}}
+        extra = ld_tag(ld)
+        check(p['slug'], p['seo'] + ' | Prosody', p['desc'])
         body = '<main>\n<p class="crumb"><a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta"><time datetime="%s">%s</time></p>\n<article class="post">\n%s\n%s</article>\n</main>\n' % (esc(p['title']), p['date'], nice(p['date']), p['body'], cta)
-        open(os.path.join(out, p['slug'] + '.html'), 'w', encoding='utf-8').write(page(p['title'] + ' | Prosody', p['desc'], path, body, 'article', extra))
+        open(os.path.join(out, p['slug'] + '.html'), 'w', encoding='utf-8').write(page(p['seo'] + ' | Prosody', p['desc'], path, body, 'article', extra))
     items = ''.join('<a href="/blog/%s"><time datetime="%s">%s</time><strong>%s</strong><span>%s</span></a>\n' % (p['slug'], p['date'], nice(p['date']), esc(p['title']), esc(p['desc'])) for p in posts)
     idx = '<main>\n<h1>The Prosody blog</h1>\n<p class="meta" style="font-size:1.15rem;color:var(--ink-2)">Practical advice for the conversations that make you nervous, with a way to rehearse each one out loud.</p>\n<div class="list">\n%s</div>\n</main>\n' % items
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('The Prosody blog | Prosody', 'Practical advice for first dates, interviews, asking someone out, hard talks and apologies, each with a way to rehearse out loud.', '/blog/', idx))
+    IDX_TITLE = 'Prosody Blog: Tips for Hard Conversations'
+    IDX_DESC = 'Practical advice for first dates, interviews, asking someone out, hard talks and apologies, each with a way to rehearse it out loud.'
+    check('blog index', IDX_TITLE, IDX_DESC)
+    idx_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "The Prosody blog", "url": SITE + "/blog/", "description": IDX_DESC, "publisher": {"@type": "Organization", "name": "Prosody", "url": SITE + "/", "sameAs": SAME_AS}}
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page(IDX_TITLE, IDX_DESC, '/blog/', idx, 'website', ld_tag(idx_ld)))
     rfc = lambda d: datetime.date.fromisoformat(d).strftime('%a, %d %b %Y 00:00:00 GMT')
     rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Prosody blog</title><link>%s/blog/</link><description>Practical advice for the conversations that make you nervous.</description><language>en-us</language>\n' % SITE
     for p in posts[:30]:
         rss += '<item><title>%s</title><link>%s/blog/%s</link><guid>%s/blog/%s</guid><pubDate>%s</pubDate><description>%s</description></item>\n' % (esc(p['title']), SITE, p['slug'], SITE, p['slug'], rfc(p['date']), esc(p['desc']))
     open(os.path.join(out, 'rss.xml'), 'w', encoding='utf-8').write(rss + '</channel></rss>\n')
-    urls = ['/', '/blog/'] + ['/blog/' + p['slug'] for p in posts] + ['/privacy', '/terms']
-    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc></url>\n' % (SITE, u) for u in urls) + '</urlset>\n')
+    newest = max([p['mod'] for p in posts] + [lastmod(os.path.join(out, 'index.html'))])
+    entries = [('/', lastmod(os.path.join(ROOT, 'index.html'))), ('/blog/', newest)] + [('/blog/' + p['slug'], p['mod']) for p in posts] + [
+        ('/privacy', lastmod(os.path.join(ROOT, 'privacy.html'))), ('/terms', lastmod(os.path.join(ROOT, 'terms.html')))]
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, d) for u, d in entries) + '</urlset>\n')
     print('Built %d posts into blog/' % len(posts))
 
 

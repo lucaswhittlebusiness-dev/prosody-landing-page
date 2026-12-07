@@ -1,5 +1,6 @@
 ---
 title: Template for Elevator Pitch: 30-Second Fill-in-the-Blanks
+seo_title: Elevator Pitch Template for 30 Seconds
 description: A five-slot, 30-second elevator pitch template with word counts for each slot, plus job fair and book pitch variants and how to rehearse it out loud.
 date: 2026-12-06
 ---
