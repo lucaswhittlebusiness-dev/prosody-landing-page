@@ -137,7 +137,7 @@ def org_ld():
 
 def person_ld():
     return {"@type": "Person", "@id": SITE + "/author/%s#person" % AUTHOR['slug'], "name": AUTHOR['name'], "url": SITE + "/author/" + AUTHOR['slug'],
-            "jobTitle": AUTHOR['job'], "description": AUTHOR['short'], "sameAs": SOCIAL, "worksFor": {"@type": "Organization", "name": "Prosody", "url": SITE + "/"}}
+            "jobTitle": AUTHOR['job'], "image": SITE + "/img/lucas-whittle.webp", "description": AUTHOR['short'], "sameAs": SOCIAL, "worksFor": {"@type": "Organization", "name": "Prosody", "url": SITE + "/"}}
 
 
 def ld_tag(obj):
@@ -218,6 +218,7 @@ main{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 4rem}
 .crumb a{color:var(--ink-3)}
 h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,6vw,3.2rem);line-height:1.06;letter-spacing:0.01em;margin-top:0.75rem;text-wrap:balance}
 .meta{margin-top:0.75rem}
+.author-photo{float:right;width:9.5rem;height:auto;margin:0 0 1rem 1.5rem;border-radius:18px}@media(max-width:560px){.author-photo{float:none;display:block;margin:0 0 1rem}}
 .post>p:first-of-type{margin-top:1.25rem;font-size:1.2rem;color:var(--ink-2)}
 h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.45rem;line-height:1.15;letter-spacing:0.02em;margin-top:2.25rem}
 h3{font-family:var(--display);font-weight:400;font-size:1.2rem;margin-top:1.75rem}
@@ -361,7 +362,7 @@ def main():
     names = {'instagram.com': 'Instagram', 'tiktok.com': 'TikTok', 'x.com': 'X', 'youtube.com': 'YouTube'}
     links = ''.join('<li><a href="%s" rel="me noopener">%s</a></li>\n' % (u, next(v for k, v in names.items() if k in u)) for u in SOCIAL)
     plist = ''.join('<a href="/blog/%s"><time datetime="%s">%s</time><strong>%s</strong><span>%s</span></a>\n' % (q['slug'], q['date'], nice(q['date']), esc(q['title']), esc(q['desc'])) for q in posts)
-    a_body = ('<main>\n<p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta">%s</p>\n<article class="post">\n%s'
+    a_body = ('<main>\n<p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a></p>\n<h1>%s</h1>\n<p class="meta">%s</p>\n<article class="post">\n<img class="author-photo" src="/img/lucas-whittle.webp" alt="Lucas Whittle" width="640" height="896">\n%s'
               '<h2>Find Prosody online</h2>\n<ul>\n%s</ul>\n<p>Questions or feedback: <a href="mailto:help@getprosody.com">help@getprosody.com</a>.</p>\n<h2>Posts by %s</h2>\n</article>\n<div class="list">\n%s</div>\n</main>\n') % (
         esc(AUTHOR['name']), esc(AUTHOR['job']), ''.join('<p>%s</p>\n' % esc(b) for b in AUTHOR['bio']), links, esc(AUTHOR['name']), plist)
     a_ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": a_url, "name": A_TITLE, "mainEntity": person_ld()}
