@@ -403,6 +403,15 @@
     .download-privacy { margin-top: 0.5rem; font-size: 0.9375rem; color: rgba(255,255,255,0.85); }
     .pricing { padding-bottom: clamp(2rem, 4vw, 3rem); }
     .faq { padding: clamp(2rem, 4vw, 3rem) 0 clamp(2rem, 4vw, 3rem); background: var(--paper-2); }
+    .founder { padding: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem); }
+    .founder-card { max-width: 44rem; margin: 0 auto; display: grid; grid-template-columns: 11rem 1fr; gap: 1.75rem; align-items: center; padding: 1.4rem; border-radius: 28px; background: rgba(255,255,255,0.72); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 1px 0 #fff inset, 0 12px 28px rgba(30,90,190,0.1); }
+    .founder-card img { width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: top; border-radius: 20px; display: block; }
+    .founder-card h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.06; }
+    .founder-card h2 em { color: var(--verm); }
+    .founder-card p { margin-top: 0.7rem; color: var(--ink-2); line-height: 1.55; }
+    .founder-card .f-name { margin-top: 0.9rem; color: var(--ink); font-weight: 600; }
+    .founder-card .f-name a { color: var(--ink); text-underline-offset: 3px; }
+    @media (max-width: 640px) { .founder-card { grid-template-columns: 1fr; text-align: left; } .founder-card img { max-width: 12rem; } }
     .blogstrip { padding: clamp(2rem, 4vw, 3rem) 0 clamp(7rem, 12vw, 10rem); background: var(--paper-2); }
     .blogstrip h2 { text-align: center; font-size: clamp(1.9rem, 4.1vw, 3.5rem); line-height: 1.06; }
     .blogstrip h2 em { color: var(--verm); }
@@ -835,9 +844,22 @@
 <!--
   TODO (needs real content from Lucas; do not invent):
   1. Testimonials: 3 to 5 named early users, each with first name, photo, context ("college sophomore") and a specific outcome. Place between the feedback and pricing sections.
-  2. Founder block (photo is at img/lucas-whittle.webp): photo, name, 2 to 3 sentences on why Prosody was built. Place above the footer.
-  3. App Store rating badge (star row, rating and review count) under the hero CTA. Add once the listing has enough ratings to help.
+  2. App Store rating badge (star row, rating and review count) under the hero CTA. Add once the listing has enough ratings to help.
 -->
+
+<section class="founder" id="founder">
+  <div class="wrap">
+    <div class="founder-card rv">
+      <img src="/img/lucas-whittle.webp" alt="Lucas Whittle, the high school student who built Prosody" width="640" height="896" loading="lazy" decoding="async">
+      <div>
+        <h2>Hi, I'm <em>Lucas.</em></h2>
+        <p>I'm a high school student building Prosody, an iPhone app for practicing conversations out loud before they happen. I saw how much a tool like this could help people, so I built it.</p>
+        <p>Try it, and tell me what works and what doesn't.</p>
+        <p class="f-name">Lucas Whittle, high school student and developer &middot; <a href="/author/lucas-whittle">About me</a> &middot; <a href="https://www.instagram.com/getprosody/" rel="me noopener">@getprosody</a></p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!--BLOG_LATEST-->
 <section class="blogstrip" id="from-the-blog">
