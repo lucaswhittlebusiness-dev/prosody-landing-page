@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/author/:slug",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
       "source": "/download",
       "destination": "https://apps.apple.com/us/app/prosody-speak-with-confidence/id6806432482",
       "permanent": false
