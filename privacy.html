@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prosody Privacy Policy: What We Collect and Store</title>
-  <meta name="description" content="How Prosody handles your data: your voice is recognized on your phone and never stored, what we keep for your account, and how to delete it.">
+  <meta name="description" content="How Prosody handles your data: what happens to your voice in live conversations, what we keep for your account, and how to delete it.">
   <link rel="canonical" href="https://www.getprosody.com/privacy">
 
 
@@ -232,10 +232,10 @@
 <main class="page">
   <p class="page-label">Legal</p>
   <h1 class="page-title">Privacy Policy</h1>
-  <p class="page-meta">Last updated: August 2026 &nbsp;·&nbsp; Prosody iOS App</p>
+  <p class="page-meta">Last updated: December 26, 2026 &nbsp;·&nbsp; Prosody iOS App</p>
 
   <div class="highlight-box">
-    <p><strong>Short version:</strong> Prosody collects your name and email when you sign in, and syncs your in-app progress to our servers. Speech is processed on your device and is never stored. We don't sell your data. That's the gist.</p>
+    <p><strong>Short version:</strong> Prosody collects your name and email when you sign in, and syncs your in-app progress to our servers. During a live conversation your voice is streamed to Google's Gemini AI so the character can answer, and the written transcript is sent to Anthropic's Claude AI to score it. We don't record or keep your audio, and we don't sell your data.</p>
   </div>
 
   <div class="doc-section">
@@ -249,16 +249,23 @@
     <p>We collect the following categories of information:</p>
     <ul>
       <li><strong>Account information:</strong> When you sign in with Google or Apple, we receive your name and email address from those services. We use this to identify your account.</li>
-      <li><strong>Usage statistics:</strong> We sync your in-app progress to our servers, including XP points, session history, conversation scores, streak counts, and level data. This is used to persist your progress across devices.</li>
-      <li><strong>Leaderboard profile:</strong> If you participate in the public leaderboard, your chosen username, level, and XP are visible to other Prosody users.</li>
+      <li><strong>Progress and usage:</strong> We sync your progress to our servers, including your conversation history (which conversations you did, when, and how long they lasted), scores, and streak. This keeps your progress across devices and tracks your free conversations and plan.</li>
+      <li><strong>Profile:</strong> Your display name, and the username and character face you pick if you use Friends.</li>
+      <li><strong>Voice and transcripts:</strong> Your voice and the words of your practice conversations, used as described under "Voice and AI" below.</li>
+      <li><strong>Subscription status:</strong> Whether you have an active plan, which we receive from RevenueCat.</li>
     </ul>
   </div>
 
   <div class="doc-section">
-    <h2>Speech and Audio</h2>
-    <p>Prosody uses your device's microphone during conversation practice sessions. <strong>Speech audio is not stored or transmitted to our servers.</strong></p>
-    <p>Speech recognition is processed on your device using Apple's on-device speech recognition APIs. We do not receive, store, or analyze the audio from your conversations.</p>
-    <p>Conversation text generated during sessions may be temporarily processed to generate your score and feedback. This processing occurs within the session and is not retained as identifiable user data.</p>
+    <h2>Voice and AI</h2>
+    <p>Prosody uses your microphone during practice conversations. These conversations are run by outside AI services, and the app asks for your permission before your first live conversation.</p>
+    <ul>
+      <li><strong>Google (Gemini):</strong> During a live conversation, your voice is streamed from your phone to Google so the character can hear you and answer out loud. Google also returns a written transcript of the conversation.</li>
+      <li><strong>Anthropic (Claude):</strong> After the conversation, the transcript is sent through our server to Anthropic to score it and write your feedback.</li>
+      <li><strong>Fish Audio:</strong> In versions of the app where a character's lines are read aloud, the text of those lines is sent to Fish Audio to turn it into speech.</li>
+    </ul>
+    <p><strong>Prosody does not record or keep audio of your voice.</strong> We use your transcript only to score the conversation and give you feedback, and we never sell it. Google, Anthropic, and Fish Audio handle the data they receive under their own terms and privacy policies, linked below.</p>
+    <p>You can turn off microphone access at any time in your iPhone's Settings. Voice conversations won't work without it.</p>
   </div>
 
   <div class="doc-section">
@@ -266,7 +273,9 @@
     <ul>
       <li>To authenticate your account and maintain your session</li>
       <li>To sync your progress and statistics across your devices</li>
-      <li>To display your profile on the public leaderboard if you opt in</li>
+      <li>To run your practice conversations and write your score and feedback</li>
+      <li>To show your profile and scores to friends you add</li>
+      <li>To check your free conversations and subscription</li>
       <li>To calculate and display your scores and streaks</li>
       <li>To improve the Prosody app and practice experience</li>
     </ul>
@@ -280,9 +289,10 @@
   </div>
 
   <div class="doc-section">
-    <h2>Leaderboard and Public Profiles</h2>
-    <p>If you choose to participate in the Prosody leaderboard, your username, level, and XP total will be visible to other Prosody users within the app. Your email address and full name are never displayed publicly.</p>
-    <p>You can opt out of the leaderboard in Settings at any time.</p>
+    <h2>Friends and Profiles</h2>
+    <p>If you pick a username, other Prosody users can find you by it and send you a friend request. Your profile can show your display name, username, character face, streak, number of conversations, time practiced, and best scores. Friends you add can also see your score on the daily conversation.</p>
+    <p>Older versions of the app also have a leaderboard that shows usernames, levels, and XP to other users.</p>
+    <p>Your email address is never shown to other users. Pick a display name you're comfortable sharing.</p>
   </div>
 
   <div class="doc-section">
@@ -292,6 +302,10 @@
       <li><strong>Google Sign-In</strong> — for account authentication (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>)</li>
       <li><strong>Apple Sign In</strong> — for account authentication (<a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>)</li>
       <li><strong>Supabase</strong> — for data storage and backend services (<a href="https://supabase.com/privacy">Supabase Privacy Policy</a>)</li>
+      <li><strong>Google Gemini</strong> — for live voice conversations (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>)</li>
+      <li><strong>Anthropic Claude</strong> — for scores and feedback (<a href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</a>)</li>
+      <li><strong>Fish Audio</strong> — for reading character lines aloud in some versions of the app (<a href="https://fish.audio/privacy/">Fish Audio Privacy Policy</a>)</li>
+      <li><strong>Vercel</strong> — for hosting our servers (<a href="https://vercel.com/legal/privacy-policy">Vercel Privacy Policy</a>)</li>
       <li><strong>RevenueCat</strong> — for subscription management (<a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>)</li>
     </ul>
   </div>
@@ -326,7 +340,7 @@
 
 <footer>
   <div class="footer-inner">
-    <p class="footer-copy">© 2024 Prosody by Lucas Whittle</p>
+    <p class="footer-copy">© 2026 Prosody by Lucas Whittle</p>
     <div class="footer-links">
       <a href="/">Home</a>
       <a href="/privacy">Privacy</a>
