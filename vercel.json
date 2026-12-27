@@ -8,13 +8,23 @@
     },
     {
       "source": "/guides",
-      "destination": "/blog",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/guides/:slug",
-      "destination": "/blog",
+      "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/:char([a-z0-9])",
