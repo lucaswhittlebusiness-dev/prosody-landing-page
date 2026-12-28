@@ -11,8 +11,8 @@
 - Not a dating app: you talk with AI characters, not real people
 
 ## Pricing (US dollars, billed by Apple)
-- First week: free (7 conversations), no card needed
-- Prosody Monthly: $4.99 a month for a new conversation every day
+- First conversation: free, no card and no sign-up
+- Prosody Monthly: 7-day free trial for new subscribers, then $4.99 a month for a new conversation every day
 - Prices vary by country. Cancel anytime in Apple Account settings
 
 ## Links
