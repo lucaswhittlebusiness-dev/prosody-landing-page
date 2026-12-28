@@ -17,6 +17,11 @@
       "permanent": true
     },
     {
+      "source": "/author/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/blog",
       "destination": "/",
       "permanent": false
